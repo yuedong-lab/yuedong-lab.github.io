@@ -59,10 +59,10 @@
                 <button id="closeMenu" aria-label="关闭菜单">&times;</button>
             </div>
             <ul class="side-menu-list">
-                <li><button class="menu-item" onclick = "ani_page('#/main')" id="home">主页</button></li>
-                <li><button class="menu-item" onclick="ani_page('#/projects')" id="projects">项目</button></li>
-                <li><button class="menu-item" onclick="ani_page('#/news')" id="news">官方新闻</button></li>
-                <li><button class="menu-item" onclick="ani_page('#/about')" id="about">关于</button></li>
+                <li><button class="menu-item" onclick = "ani_page('#/main')" id="home_btn">主页</button></li>
+                <li><button class="menu-item" onclick="ani_page('#/projects')" id="projects_btn">项目</button></li>
+                <li><button class="menu-item" onclick="ani_page('#/news')" id="news_btn">官方新闻</button></li>
+                <li><button class="menu-item" onclick="ani_page('#/about')" id="about_btn">关于</button></li>
                 <li><button class="menu-item" onclick="switchDevice()">电脑版</button></li>
             </ul>
         </div>
@@ -141,8 +141,7 @@
         if (Object.keys(page).includes(window.location.hash)) {
             Object.values(page).forEach((p) => {
                 if (p === page[window.location.hash]) {
-                    console.log(document.querySelectorAll(`#${p}`));
-                    document.querySelectorAll(`#${p}`).forEach((el) => {
+                    document.querySelectorAll(`#${p}_btn, #${p}`).forEach((el) => {
                         el.classList.add("active");
                     });
                 }
