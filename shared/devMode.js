@@ -256,9 +256,9 @@ function writeNews(idStart, idEnd) {
             content += contents[j];
         }
         if (i === 0) {
-            $("#news_box").append(`<a onclick='ani_page("#/news_${i+1}")' class='news_box_link'><div class='news_box'><h1>${title}</h1><div><p>${content}</p></div><label>${author} 编辑于 ${time}</label></div></a>`);
+            $("#news_box").append(`<a onclick='ani_page("#/news_${lens-i}")' class='news_box_link'><div class='news_box'><h1>${title}</h1><div><p>${content}</p></div><label>${author} 编辑于 ${time}</label></div></a>`);
         } else {
-            $("#news_box").append(`<a onclick='ani_page("#/news_${i+1}")' class='news_box_link'><div class='news_box'><h2>${title}</h2><div><p>${content}</p></div><label>${author} 编辑于 ${time}</label></div></a>`);
+            $("#news_box").append(`<a onclick='ani_page("#/news_${lens-i}")' class='news_box_link'><div class='news_box'><h2>${title}</h2><div><p>${content}</p></div><label>${author} 编辑于 ${time}</label></div></a>`);
         }
     }
     if (notDone) {
