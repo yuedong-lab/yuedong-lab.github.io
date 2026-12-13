@@ -239,8 +239,9 @@ function writeNews(idStart, idEnd) {
     if (document.getElementById("hidden_news")) {
         $("#hidden_news").remove();
     }
-    var notDone = idEnd < newsData.length;
-    var lens = idEnd < newsData.length ? idEnd + 1 : newsData.length;
+    var fullLen = newsData.length;
+    var notDone = idEnd < fullLen;
+    var lens = notDone ? idEnd + 1 : fullLen;
     for (var i = idStart; i < lens; i++) {
         var title = newsData[i].title;
         var author = newsData[i].author;
@@ -256,9 +257,9 @@ function writeNews(idStart, idEnd) {
             content += contents[j];
         }
         if (i === 0) {
-            $("#news_box").append(`<a onclick='ani_page("#/news_${lens-i}")' class='news_box_link'><div class='news_box'><h1>${title}</h1><div><p>${content}</p></div><label>${author} 编辑于 ${time}</label></div></a>`);
+            $("#news_box").append(`<a onclick='ani_page("#/news_${fullLen-i}")' class='news_box_link'><div class='news_box'><h1>${title}</h1><div><p>${content}</p></div><label>${author} 编辑于 ${time}</label></div></a>`);
         } else {
-            $("#news_box").append(`<a onclick='ani_page("#/news_${lens-i}")' class='news_box_link'><div class='news_box'><h2>${title}</h2><div><p>${content}</p></div><label>${author} 编辑于 ${time}</label></div></a>`);
+            $("#news_box").append(`<a onclick='ani_page("#/news_${fullLen-i}")' class='news_box_link'><div class='news_box'><h2>${title}</h2><div><p>${content}</p></div><label>${author} 编辑于 ${time}</label></div></a>`);
         }
     }
     if (notDone) {
