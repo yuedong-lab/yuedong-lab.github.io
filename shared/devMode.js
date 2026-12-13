@@ -263,7 +263,7 @@ function writeNews(idStart, idEnd) {
         }
     }
     if (notDone) {
-        $("#news .page").append(`<br><center><p id='hidden_news' onclick='writeNews(0,${idEnd + 5})'>还没完！点这里看更多</p></center>`)
+        $("#news").append(`<br><center><p id='hidden_news' onclick='writeNews(0,${idEnd + 5})'>还没完！点这里看更多</p></center>`)
     }
 }
 
