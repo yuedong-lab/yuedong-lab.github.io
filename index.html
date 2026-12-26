@@ -27,7 +27,7 @@
 		}
 
 		iframe {
-			top: 0;
+			top: auto;
 			left: 0;
 			width: 100%;
 			height: 100vh;
@@ -49,7 +49,8 @@
 			"#/project_": `project_detail.html`,
 			"#/member_": `member.html`,
 			"#/news_": `news_detail.html`,
-			"#/settings": "settings.html"
+			"#/settings": "settings.html",
+			"#/404": "404.html"
 		}
 
 		function classifyDevice() {
@@ -170,11 +171,21 @@
 			} else if (eventData.type === "switchDevice") {
 				currentDevice = eventData.message;
 				renderIframe(`./${currentDevice}/${page[window.location.hash]}`);
+			} else if (eventData.type === "reset") {
+				window.location.hash = "#/main";
+				renderIframe(`./${currentDevice}/index.html#/main`);
 			}
 		});
 
 		window.addEventListener("DOMContentLoaded", function () {
 			var hash = window.location.hash;
+			//优先检测非法hash
+			if(!page[hash]) {
+				window.location.hash = "#/404";
+				renderIframe(`./404.html`);
+				return;
+			}
+			//再检测带id的hash
 			if (hash.startsWith("#/news_")) {
 				const raw = window.location.hash.slice(7);
 				let idstr = "";
@@ -205,6 +216,12 @@
 				renderIframe(`${currentDevice}/${page["#/member_"]}?id=${idStr}`);
 				return;
 			}
+			//404检测
+			if(hash === "#/404"){
+				renderIframe(`./404.html`);
+				return;
+			}
+			//排除以上特殊情况后进行正常的iframe导入
 			renderIframe(`./${currentDevice}/${page[hash]}`);
 			return;
 		});

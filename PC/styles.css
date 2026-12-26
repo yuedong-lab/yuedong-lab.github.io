@@ -239,21 +239,22 @@ body.dark-mode .menu-item:active {
 
 .page{
     display:none;
+    animation: pageFadeIn 0.3s ease;
 }
 
 .page.active{
     display:block;
 }
 /* 淡入动画 */
-@keyframes fadeIn {
+@keyframes pageFadeIn {
     from {
         opacity: 0;
-        transform: translateY(-10px);
+        transform: translateY(30px);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0.5);
+        transform: translateY(0);
     }
 }
 

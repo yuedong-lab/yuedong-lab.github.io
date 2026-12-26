@@ -314,6 +314,7 @@ var projectData = [
         desc: '一款简单实用的刷屏工具，适合在特定场景下快速发送消息，轻量高效，操作便捷。',
         icon: '../Picture/icon.webp',
         features: [
+            '警告：严禁滥用此软件，造成的法律责任，悦动工作室概不负责',
             '轻量高效，操作便捷',
             '适合在特定场景下快速发送消息',
             '简单易用的界面设计'
@@ -338,5 +339,18 @@ var projectData = [
             '../Projects/functionPro_Max.html'
         ],
         version: ["普通","Plus","Pro","Pro Max"]
+    },
+    {
+        title: 'GitHub上传拯救者',
+        desc: '一款简单实用的GitHub上传工具',
+        icon: '../Picture/icon.webp',
+        features: [
+            '警告：严禁滥用此软件，造成的法律责任，悦动工作室概不负责',
+            '轻量高效，操作便捷',
+            '适合在特定场景下快速发送消息',
+            '简单易用的界面设计'
+        ],
+        download: '../Projects/GitHubUploadSaver.zip',
+        downloadName: 'GitHubUploadSaver.zip'
     }
 ];
