@@ -341,14 +341,14 @@ var projectData = [
         version: ["普通","Plus","Pro","Pro Max"]
     },
     {
-        title: 'GitHub上传拯救者',
+        title: 'GitHub上传拯救者(win)',
         desc: '一款简单实用的GitHub上传工具',
         icon: '../Picture/icon.webp',
         features: [
-            '警告：严禁滥用此软件，造成的法律责任，悦动工作室概不负责',
             '轻量高效，操作便捷',
-            '适合在特定场景下快速发送消息',
-            '简单易用的界面设计'
+            '有效规避Something Went Really Wrong错误',
+            '干净无广告，绿色安全，拒绝收集一切隐私数据',
+            '可保留所有非个人上传的文件，避免意外覆盖'
         ],
         download: '../Projects/GitHubUploadSaver.zip',
         downloadName: 'GitHubUploadSaver.zip'
